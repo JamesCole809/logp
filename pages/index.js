@@ -12,7 +12,7 @@ function Inputsmiles(props) {
     setValue(e.target.value);
     let logprequest = e.target.value
 
-   fetch(`https://logpcalculator.herokuapp.com/api/${logprequest}`, {
+   fetch(`https://logpcalculator.herokuapp.com/api/${encodeURIComponent(logprequest)}`, {
       'Access-Control-Allow-Origin': 'https://heroku.com'
     })
     .then((response) => response.json())
